@@ -1,0 +1,8 @@
+target
+.mvn
+.idea
+.git
+.env
+local-db
+agent
+docs

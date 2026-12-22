@@ -1,0 +1,8 @@
+# Développement local uniquement : valeurs publiques, ne jamais les utiliser en production.
+app:
+  security:
+    jwt-secret: dev-only-secret-change-me-0123456789-abcdef
+    agent-key: dev-only-agent-key-0123456789
+  bootstrap:
+    admin-email: admin@helpdesk.local
+    admin-password: Admin123!

@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: helpdesk-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/helpdesk}
+    username: ${DB_USERNAME:helpdesk}
+    password: ${DB_PASSWORD:helpdesk}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  jackson:
+    deserialization:
+      # Un booléen facultatif absent du JSON vaut false (Jackson 3 le refuse par défaut)
+      fail-on-null-for-primitives: false
+  web:
+    # Messages de validation toujours en anglais, quelle que soit la langue du navigateur
+    locale: en
+    locale-resolver: fixed
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
+
+app:
+  # Adresse du site écrite dans l'agent téléchargé. Vide : celle de la requête. À définir derrière un proxy HTTPS.
+  public-url: ${PUBLIC_URL:}
+  security:
+    # Obligatoire, 32 octets minimum. Aucune valeur par défaut hors profil dev.
+    jwt-secret: ${JWT_SECRET:}
+    jwt-ttl: ${JWT_TTL:8h}
+    # Clé des agents Windows, 24 caractères minimum. Vide : réception des rapports désactivée.
+    agent-key: ${AGENT_KEY:}
+  # Premier administrateur, créé au démarrage uniquement si aucun ADMIN n'existe.
+  bootstrap:
+    admin-email: ${ADMIN_EMAIL:}
+    admin-password: ${ADMIN_PASSWORD:}
+  # Fuseau utilisé pour regrouper les tickets par jour
+  time-zone: ${APP_TIME_ZONE:Europe/Paris}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    persist-authorization: true

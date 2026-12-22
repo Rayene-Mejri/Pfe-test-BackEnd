@@ -1,0 +1,9 @@
+target/
+local-db/
+agent/bin/
+agent/obj/
+.env
+*.log
+.idea/
+*.iml
+.vscode/

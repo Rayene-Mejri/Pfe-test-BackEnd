@@ -1,0 +1,5 @@
+package com.helpdesk.enums;
+
+public enum EquipmentType {
+    ORDINATEUR_PORTABLE, ORDINATEUR_FIXE, SERVEUR, ECRAN, IMPRIMANTE, EQUIPEMENT_RESEAU, TELEPHONE, AUTRE
+}
